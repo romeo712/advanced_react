@@ -1,24 +1,21 @@
 import { Component } from 'react';
 import Items from '../components/Items';
-import CreateItem from '../components/CreateItem';
-import Count from '../components/Count';
-import LoginAuth0 from '../components/LoginAuth0';
 import Header from '../components/Header';
 import Page from '../components/Page';
 import withData from '../lib/withData';
+import PropTypes from 'prop-types';
 
-class Home extends Component {
-  render() {
-    const page = parseInt(this.props.url.query.page) || 1;
-    return (
-      <Page>
+const Home = props => {
+  const page = parseInt(props.url.query.page) || 1;
+  return (
+    <Page>
+      <Items page={page} />
+    </Page>
+  );
+};
 
-        <Count/>
-        <CreateItem />
-        <Items page={page}></Items>
-      </Page>
-    )
-  }
-}
+Home.propTypes = {
+  url: PropTypes.object,
+};
 
 export default withData(Home);
